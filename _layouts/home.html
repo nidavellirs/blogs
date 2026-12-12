@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: site.title }}</title>
+  {% if site.description %}<meta name="description" content="{{ site.description }}">{% endif %}
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/nidavellirs-icon.svg' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#0b1020; --ink-soft:#1a2142;
+      --glass: rgba(255,255,255,.08);
+      --glass-strong: rgba(255,255,255,.14);
+      --stroke: rgba(255,255,255,.22);
+      --txt:#eef1ff; --muted:#aab2d8;
+      --g1:#7c5cff; --g2:#30d5ff; --g3:#ff5cc8; --g4:#5cffc0;
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; min-height:100vh; color:var(--txt);
+      font-family:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;
+      background:
+        radial-gradient(1200px 700px at 12% -10%, rgba(124,92,255,.38), transparent 60%),
+        radial-gradient(1000px 650px at 110% 10%, rgba(48,213,255,.30), transparent 55%),
+        radial-gradient(900px 600px at 50% 120%, rgba(255,92,200,.28), transparent 55%),
+        linear-gradient(160deg,#070a18 0%, #0b1020 50%, #070a18 100%);
+      background-attachment:fixed;
+      overflow-x:hidden;
+    }
+    /* floating crystal blobs */
+    .blob{position:fixed; filter:blur(60px); opacity:.55; z-index:0; border-radius:50%; pointer-events:none; animation:float 18s ease-in-out infinite}
+    .blob.a{width:340px;height:340px;background:var(--g1);top:-60px;left:-40px}
+    .blob.b{width:300px;height:300px;background:var(--g2);top:30%;right:-70px;animation-delay:-6s}
+    .blob.c{width:280px;height:280px;background:var(--g3);bottom:-60px;left:30%;animation-delay:-11s}
+    @keyframes float{0%,100%{transform:translateY(0) translateX(0) scale(1)}50%{transform:translateY(-28px) translateX(18px) scale(1.08)}}
+
+    .wrap{position:relative; z-index:1; max-width:1160px; margin:0 auto; padding:0 20px}
+
+    /* frosted nav */
+    nav{
+      position:sticky; top:14px; z-index:5; margin:14px auto 0; max-width:1160px;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding:12px 18px; border:1px solid var(--stroke); border-radius:999px;
+      background:var(--glass); backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%);
+      box-shadow:0 8px 30px rgba(0,0,0,.35);
+    }
+    .brand{display:flex; align-items:center; gap:10px}
+    .brand .logo{height:30px; width:auto; display:block; filter:drop-shadow(0 2px 10px rgba(105,201,207,.45))}
+    .btn{
+      text-decoration:none; color:#071024; font-weight:700; font-size:.9rem;
+      padding:10px 16px; border-radius:999px;
+      background:linear-gradient(135deg,var(--g2),var(--g4));
+      box-shadow:0 6px 20px rgba(48,213,255,.4); transition:transform .2s, box-shadow .2s;
+    }
+    .btn:hover{transform:translateY(-2px); box-shadow:0 10px 28px rgba(48,213,255,.55)}
+
+    /* hero */
+    header.hero{text-align:center; padding:72px 10px 36px}
+    .pill{display:inline-flex; align-items:center; gap:8px; font-size:.78rem; color:var(--muted);
+      padding:7px 14px; border:1px solid var(--stroke); border-radius:999px; background:var(--glass); backdrop-filter:blur(10px)}
+    .pill b{color:var(--txt)}
+    h1.title{
+      font-family:"Sora",sans-serif; font-weight:800; line-height:1.05;
+      font-size:clamp(2.4rem,6vw,4.4rem); margin:20px 0 14px; letter-spacing:-.02em;
+      background:linear-gradient(100deg,#fff 0%, var(--g2) 30%, var(--g1) 55%, var(--g3) 80%, #fff 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      background-size:200% auto; animation:shine 7s linear infinite;
+    }
+    @keyframes shine{to{background-position:200% center}}
+    header.hero p{max-width:620px; margin:0 auto; color:var(--muted); font-size:1.08rem; line-height:1.7}
+
+    /* card grid */
+    .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:24px; padding:30px 0 70px}
+    .card{
+      position:relative; display:flex; flex-direction:column; overflow:hidden;
+      border:1px solid var(--stroke); border-radius:var(--radius);
+      background:var(--glass); backdrop-filter:blur(18px) saturate(150%); -webkit-backdrop-filter:blur(18px) saturate(150%);
+      box-shadow:0 10px 34px rgba(0,0,0,.4);
+      text-decoration:none; color:inherit;
+      transition:transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s, border-color .28s;
+    }
+    .card::before{content:""; position:absolute; inset:0 0 auto 0; height:3px;
+      background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3),var(--g4)); opacity:.9}
+    .card::after{content:""; position:absolute; inset:0; border-radius:var(--radius);
+      background:linear-gradient(140deg, rgba(255,255,255,.14), transparent 40%); opacity:0; transition:opacity .3s; pointer-events:none}
+    .card:hover{transform:translateY(-8px); border-color:rgba(255,255,255,.45); box-shadow:0 22px 50px rgba(48,213,255,.22), 0 10px 30px rgba(124,92,255,.22)}
+    .card:hover::after{opacity:1}
+    .cover{aspect-ratio:16/9; width:100%; object-fit:cover; display:block; background:linear-gradient(135deg,var(--ink-soft),#0b1020)}
+    .cover-fallback{aspect-ratio:16/9; display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(135deg,rgba(124,92,255,.5),rgba(48,213,255,.4)); font-family:"Sora";font-weight:800;font-size:2rem;color:rgba(255,255,255,.85)}
+    .body{padding:18px 18px 20px; display:flex; flex-direction:column; gap:10px; flex:1}
+    .tags{display:flex; flex-wrap:wrap; gap:6px}
+    .tag{font-size:.7rem; padding:4px 9px; border-radius:999px; color:var(--txt);
+      background:rgba(255,255,255,.1); border:1px solid var(--stroke)}
+    .card h2{font-family:"Sora",sans-serif; font-weight:700; font-size:1.18rem; line-height:1.3; margin:2px 0}
+    .card .desc{color:var(--muted); font-size:.92rem; line-height:1.55; flex:1}
+    .meta{display:flex; align-items:center; justify-content:space-between; margin-top:6px; font-size:.82rem; color:var(--muted)}
+    .read{font-weight:700; background:linear-gradient(135deg,var(--g2),var(--g1)); -webkit-background-clip:text;background-clip:text;color:transparent}
+
+    .empty{grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--muted);
+      border:1px dashed var(--stroke); border-radius:var(--radius); background:var(--glass)}
+
+    footer{position:relative; z-index:1; text-align:center; padding:30px 20px 50px; color:var(--muted); font-size:.85rem}
+    footer a{color:var(--g2); text-decoration:none}
+    @media (max-width:560px){ nav .brand span{display:none} header.hero{padding-top:48px} }
+  </style>
+</head>
+<body>
+  <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+
+  <nav>
+    <a class="brand" href="{{ '/' | relative_url }}" style="text-decoration:none;color:var(--txt)">
+      <img class="logo" src="{{ '/assets/nidavellirs-logo.svg' | relative_url }}" alt="Nidavellirs">
+    </a>
+    <a class="btn" href="https://nidavellirs.com" target="_blank" rel="noopener">Visit nidavellirs.com ↗</a>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <span class="pill">✨ <b>{{ site.articles | size }}</b>&nbsp;articles &middot; crystal-clear mirror</span>
+      <h1 class="title">The Nidavellirs Journal</h1>
+      <p>{{ site.description | default: "A public mirror of articles originally published at nidavellirs.com — insights on products, engineering and growth." }}</p>
+    </header>
+
+    <main class="grid">
+      {% assign items = site.articles | sort: "date" | reverse %}
+      {% for a in items %}
+      <a class="card" href="{{ a.url | relative_url }}">
+        {% if a.cover %}
+          <img class="cover" src="{{ a.cover }}" alt="{{ a.title }}" loading="lazy">
+        {% else %}
+          <div class="cover-fallback">{{ a.title | default: a.name | truncate: 1, "" | upcase }}</div>
+        {% endif %}
+        <div class="body">
+          {% if a.tags and a.tags.size > 0 %}
+          <div class="tags">
+            {% for t in a.tags limit:3 %}<span class="tag">{{ t }}</span>{% endfor %}
+          </div>
+          {% endif %}
+          <h2>{{ a.title | default: a.name }}</h2>
+          {% if a.description %}<div class="desc">{{ a.description | strip_html | truncate: 140 }}</div>{% endif %}
+          <div class="meta">
+            <span>{% if a.date %}{{ a.date | date: "%b %-d, %Y" }}{% endif %}</span>
+            <span class="read">Read →</span>
+          </div>
+        </div>
+      </a>
+      {% else %}
+      <div class="empty">No articles yet — syndicate a post from the console and it will appear here.</div>
+      {% endfor %}
+    </main>
+  </div>
+
+  <footer>
+    Mirrored from <a href="https://nidavellirs.com" target="_blank" rel="noopener">nidavellirs.com</a>
+    &middot; canonical links point back to the originals.
+  </footer>
+</body>
+</html>
