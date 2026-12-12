@@ -1,6 +1,12 @@
 title: Nidavellirs Blog Mirror
 description: Public mirror of articles originally published at nidavellirs.com
 
+# The site is served at https://nidavellirs.github.io/blogs/
+# For a GitHub Pages PROJECT site the URL path = the repository name, so the repo
+# MUST be named "blogs". baseurl makes every internal link resolve under /blogs.
+url: "https://nidavellirs.github.io"
+baseurl: "/blogs"
+
 # Syndicated posts land in _articles/<slug>.md — so in the console's GitHub account,
 # set the "Folder" field to:  _articles
 # Each file in this collection is rendered as its own page at /<slug>/.
