@@ -122,7 +122,7 @@
 
   <div class="wrap">
     <header class="hero">
-      <span class="pill">✨ <b>{{ site.articles | size }}</b>&nbsp;articles &middot; crystal-clear mirror</span>
+      <span class="pill">✨ <b>{{ site.articles | size }}</b>&nbsp;articles &middot; straight from the source</span>
       <h1 class="title">The Nidavellirs Journal</h1>
       <p>{{ site.description | default: "A public mirror of articles originally published at nidavellirs.com — insights on products, engineering and growth." }}</p>
     </header>
@@ -157,8 +157,8 @@
   </div>
 
   <footer>
-    Mirrored from <a href="https://nidavellirs.com" target="_blank" rel="noopener">nidavellirs.com</a>
-    &middot; canonical links point back to the originals.
+    © {{ 'now' | date: "%Y" }} Nidavellirs &middot; Crafted with care &middot;
+    <a href="https://nidavellirs.com" target="_blank" rel="noopener">nidavellirs.com ↗</a>
   </footer>
 </body>
 </html>
