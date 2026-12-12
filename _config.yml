@@ -1,0 +1,20 @@
+title: Nidavellirs Blog Mirror
+description: Public mirror of articles originally published at nidavellirs.com
+
+# Syndicated posts land in _articles/<slug>.md — so in the console's GitHub account,
+# set the "Folder" field to:  _articles
+# Each file in this collection is rendered as its own page at /<slug>/.
+collections:
+  articles:
+    output: true
+    permalink: /:name/
+
+# Files the console writes carry no "layout:" field, so apply one by default.
+defaults:
+  - scope:
+      path: ""
+      type: articles
+    values:
+      layout: article
+
+# Keep the build dependency-free (GitHub Pages' default Jekyll). No extra plugins needed.

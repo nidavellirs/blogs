@@ -1,0 +1,16 @@
+---
+layout: default
+title: Articles
+---
+<h1>Articles</h1>
+<p>A public mirror of articles originally published at
+   <a href="https://nidavellirs.com">nidavellirs.com</a>.</p>
+<ul>
+{% assign items = site.articles | sort: "date" | reverse %}
+{% for a in items %}
+  <li>
+    <a href="{{ a.url | relative_url }}">{{ a.title | default: a.name }}</a>
+    {% if a.date %}<small>— {{ a.date | date: "%Y-%m-%d" }}</small>{% endif %}
+  </li>
+{% endfor %}
+</ul>
